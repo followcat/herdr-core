@@ -220,6 +220,28 @@ fn older_compares_versions_as_numbers() {
 }
 
 #[test]
+fn older_compares_fork_versions_by_their_base_release() {
+    let legacy = "hc 0.1.23-followcat.1";
+    let metadata = "hc 0.1.23+followcat.2";
+    assert!(!older(legacy, metadata));
+    assert!(!older(metadata, legacy));
+    assert!(!older(metadata, "hc 0.1.23+followcat.3"));
+    assert!(!older(metadata, "hc 0.1.23"));
+    assert!(!older("hc 0.1.23", metadata));
+    assert!(older("hc 0.1.22-followcat.1", metadata));
+    assert!(older(metadata, "hc 0.1.24"));
+    assert!(older(metadata, "hc 0.1.24+followcat.1"));
+    assert!(!older("hc 0.1.24", metadata));
+}
+
+#[test]
+fn release_version_rejects_both_fork_suffix_formats() {
+    assert_eq!(release_version("0.1.23").unwrap(), "0.1.23");
+    assert!(release_version("0.1.23-followcat.1").is_err());
+    assert!(release_version("0.1.23+followcat.2").is_err());
+}
+
+#[test]
 fn labels_need_a_key() {
     assert!(Cli::try_parse_from(["hc", "label", "t1", "nokey"]).is_err());
     assert!(Cli::try_parse_from(["hc", "label", "t1", "=v"]).is_err());

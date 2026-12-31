@@ -321,12 +321,14 @@ relink) rebuilds every screen from the retained tail. Inference survives it:
 
 ## Fork version and updates
 
-This build is `0.1.23-followcat.1` — `0.1.23` plus a fork suffix. The suffix
-works everywhere the version appears (`hc --version`, `server.status`,
-`hello`) and in `hc update --from <binary>`.
+This build is `0.1.23+followcat.2` — `0.1.23` plus SemVer build metadata.
+The metadata preserves the stable upstream version's precedence for clients
+and works everywhere the version appears (`hc --version`, `server.status`,
+`hello`) and in `hc update --from <binary>`. Earlier fork builds used
+`-followcat.N`, which SemVer treats as a prerelease.
 
-- `older()` compares only the three numeric components, so `0.1.17`,
-  `0.1.17-followcat.1` and `0.1.17-followcat.2` all compare **equal** — a
+- `older()` compares only the three numeric components, so `0.1.23`,
+  `0.1.23-followcat.1` and `0.1.23+followcat.2` all compare **equal** — a
   later fork build swaps in without `--force`, and a suffix-only "downgrade"
   is not caught either.
 - `hc update --version` still takes only `X.Y.Z` and rejects the suffix.

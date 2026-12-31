@@ -34,10 +34,10 @@ fn unavailable(why: String) -> RpcError {
 }
 
 /// A release version is exactly `X.Y.Z`: this build is a released one, so a
-/// release-download path may run. A fork suffix (`0.1.17-followcat.1`) names
-/// no published release; downloading the official one would silently replace
-/// the fork. Every release-download path refuses first: `what` names the
-/// attempted action for the message.
+/// release-download path may run. A fork version (`0.1.23+followcat.2` or the
+/// legacy `0.1.23-followcat.1`) names no official release; downloading the
+/// official one would silently replace the fork. Every release-download path
+/// refuses first: `what` names the attempted action for the message.
 pub fn no_release_for_this_build(what: &str) -> Result<(), RpcError> {
     let version = crate::build_version();
     let parts: Vec<&str> = version.split('.').collect();

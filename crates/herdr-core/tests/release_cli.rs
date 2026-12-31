@@ -5,7 +5,7 @@ include!("../src/lib.rs");
 
 fn main() {
     const { assert!(cfg!(test)) };
-    assert!(!build_version().contains('-'));
+    assert!(!build_version().contains(['-', '+']));
     // Cargo may pass filters and libtest flags. Only explicit scratch-session
     // subprocesses enter the CLI; running this test target itself does no IO.
     // A scratch-session subprocess enters the CLI directly. macOS launchd also

@@ -326,7 +326,7 @@ pub fn slow_runner() -> bool {
 
 /// Numeric version used only by the release CLI fixture.
 pub fn release_version() -> &'static str {
-    env!("CARGO_PKG_VERSION").split('-').next().unwrap()
+    env!("CARGO_PKG_VERSION").split(['-', '+']).next().unwrap()
 }
 
 /// `X.Y.Z` names a published release; a fork suffix names none. Release

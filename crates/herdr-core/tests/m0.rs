@@ -79,6 +79,8 @@ fn concurrent_commands_start_one_core() {
 #[test]
 fn plain_mode_speaks_json_rpc_lines() {
     let s = Session::new();
+    let version = env!("CARGO_PKG_VERSION");
+    assert_eq!(String::from_utf8(s.hc(&["--version"]).stdout).unwrap().trim(), format!("hc {version}"));
     s.json(&["server", "start"]);
     let mut conn = s.connect();
 
@@ -86,6 +88,8 @@ fn plain_mode_speaks_json_rpc_lines() {
     let result = &hello["result"];
     assert_eq!(hello["id"], 1);
     assert_eq!(result["generation"], 1);
+    assert_eq!(result["version"], version);
+    assert_eq!(s.json(&["server", "status"])["version"], version);
     assert_eq!(result["core"]["id"].as_str().unwrap().len(), 32);
 
     let discover = conn.call(2, "rpc.discover", json!({}));

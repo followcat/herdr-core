@@ -56,5 +56,5 @@ pub(crate) fn test_tmp() -> std::path::PathBuf {
 /// Test targets also exercise official release paths on fork branches.
 pub fn build_version() -> &'static str {
     let version = env!("CARGO_PKG_VERSION");
-    if cfg!(test) { version.split('-').next().unwrap() } else { version }
+    if cfg!(test) { version.split(['-', '+']).next().unwrap() } else { version }
 }
